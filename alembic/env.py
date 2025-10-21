@@ -7,25 +7,27 @@ from alembic import context
 import os
 from src.db import Base
 from urllib.parse import quote_plus
-import src.models #noqa
+import src.models  # noqa
 
 load_dotenv()
 
-def get_database_url()->str:  
-    DB_DWH_HOST=os.getenv("DB_DWH_HOST")
-    DB_DWH_PORT=os.getenv("DB_DWH_PORT")
-    DB_DWH_USER=os.getenv("DB_DWH_USER")
-    DB_DWH_PASSWORD=os.getenv("DB_DWH_PASSWORD")
-    DB_DWH_DB=os.getenv("DB_DWH_DB")
+
+def get_database_url() -> str:
+    DB_DWH_HOST = os.getenv("DB_DWH_HOST")
+    DB_DWH_PORT = os.getenv("DB_DWH_PORT")
+    DB_DWH_USER = os.getenv("DB_DWH_USER")
+    DB_DWH_PASSWORD = os.getenv("DB_DWH_PASSWORD")
+    DB_DWH_DB = os.getenv("DB_DWH_DB")
 
     print(DB_DWH_DB)
     if not all([DB_DWH_HOST, DB_DWH_PORT, DB_DWH_USER, DB_DWH_PASSWORD, DB_DWH_DB]):
         raise ValueError(
             "Database Config variable is not set. Please check your .env file."
         )
-    
+
     encoded_password = quote_plus(DB_DWH_PASSWORD) if DB_DWH_PASSWORD else ""
-    return f"postgresql://{DB_DWH_USER}:{encoded_password}@{DB_DWH_HOST}:{DB_DWH_PORT}/{DB_DWH_DB}"    
+    return f"postgresql://{DB_DWH_USER}:{encoded_password}@{DB_DWH_HOST}:{DB_DWH_PORT}/{DB_DWH_DB}"
+
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
