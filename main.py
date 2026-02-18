@@ -1,5 +1,5 @@
-import sys
-from datetime import datetime
+import argparse
+from datetime import datetime, timedelta
 
 from loguru import logger
 
@@ -13,18 +13,28 @@ def main():
 
     Flow:
         1. Ambil data failed trx dari Megabiz & M-Smile
-        2. Validasi no_reff terhadap Host (deal_entry)
+        2. Validasi ticket_emx terhadap Host (deal_entry)
         3. Jika error → kirim email notifikasi + cancel EMX
     """
-    # Default: reconcile transaksi hari ini
-    today = datetime.now()
-    start_date = today.strftime("%Y-%m-%dT00:00:00")
-    end_date = today.strftime("%Y-%m-%dT23:59:59")
+    parser = argparse.ArgumentParser(
+        description="DWH Reconciliation - Transaksi Valas Gagal"
+    )
+    now = datetime.now()
+    thirty_min_ago = now - timedelta(minutes=30)
 
-    # Override via CLI args jika ada
-    if len(sys.argv) >= 3:
-        start_date = sys.argv[1]
-        end_date = sys.argv[2]
+    parser.add_argument(
+        "--start-date",
+        default=thirty_min_ago.strftime("%Y-%m-%dT%H:%M:%S"),
+        help="Start datetime ISO 8601 (default: 30 menit lalu). Contoh: 2026-02-18T17:30:00",
+    )
+    parser.add_argument(
+        "--end-date",
+        default=now.strftime("%Y-%m-%dT%H:%M:%S"),
+        help="End datetime ISO 8601 (default: sekarang). Contoh: 2026-02-18T18:00:00",
+    )
+    args = parser.parse_args()
+    start_date = args.start_date
+    end_date = args.end_date
 
     logger.info(f"DWH Reconciliation - Period: {start_date} to {end_date}")
 
