@@ -1,0 +1,31 @@
+name: "Email Notifikasi Transaksi Gagal Valas"
+environment: ${APP_ENVIRONMENT:development}
+
+email:
+  username: ${EMAIL_USERNAME}
+  password: ${EMAIL_PASSWORD}
+  smtp_host: "mail.bankmega.com"
+  smtp_port: "587"
+  sender_email:
+    fiqih.rachim@bankmega.com
+    # - data.management@bankmega.com
+  receiver_email:
+    # - "tibs.support@bankmega.com"
+    # - "gm.trading@bankmega.com"
+    # - "it.recovery@bankmega.com"
+    - "fiqih.rachim@bankmega.com"
+  cc_email:
+    # - "dm.cobs@bankmega.com"
+    - "fiqih.rachim@bankmega.com"
+
+api:
+  emx_url: "/openapi/v1.0/fx-swap/update-emx"
+  openapi_url: "https://openapidev1.bankmega.local:15000"
+  openapi_access_token_url: "/realms/bpsecurity/protocol/openid-connect/token"
+  openapi_client_id: ${OPENAPI_CLIENT_ID}
+  openapi_client_secret: ${OPENAPI_CLIENT_SECRET}
+  openapi_x_partner_id: "ca7b08eb-e181-4831-b654-f61fe9de8698"
+  openapi_channel_id: "95221"
+  openapi_x_external_id: "41807553358950093184162180797837"
+  openapi_host_security: openapidev1.bankmega.local
+  openapi_public_key: ${OPENAPI_PUBLIC_KEY}

@@ -1,50 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
-    <style>
-        .info-grid {
-            display: grid;
-            grid-template-columns: auto auto 1fr;
-            gap: 5px 10px;
-            max-width: 600px;
-        }
-        .info-label {
-            font-weight: bold;
-            text-align: left;
-        }
-        .info-colon {
-            text-align: center;
-        }
-        .info-value {
-            text-align: left;
-        }
-    </style>    
-</head>
-<body>
-    <div class="header">
-        <h3>{{ channel }} – Notifikasi Transfer {{ trx_type }} Gagal (Bahasa Indonesia)</h3>
-    </div>
-    <div>
-        <p>Dear Tim Bank Mega,</p>
-        <p>Kami ingin memberitahu bahwa Anda memiliki Transfer {{ trx_type }} yang gagal dengan detil sebagai berikut :</p>
-        <br>
-    </div>
-    <div class="info-grid">
-        {% for label, value in data.items() %}
-        <span class="info-label">{{ label }}</span>
-        <span class="info-colon">:</span>
-        <span class="info-value">{{ value }}</span>
-        {% endfor %}
-    </div>    
-    <div>
-        <p>Demikian informasi dari kami, semoga bermanfaat bagi Anda</p>
-        <br>
-        <p>Hormat kami,</p>     
-        <p>PT. Bank Mega, Tbk</p>
-        <br> 
-    </div>
-    <div class="footer">
-        <p>Bank Mega Berizin dan Diawasi oleh Otoritas Jasa Keuangan (OJK) & Bank Indonesia (BI) serta dijamin oleh Lembaga Penjamin Simpanan (LPS)</p>
-    </div>
-</body>
+    <head>
+        <style>
+            .info-grid {
+                display: grid;
+                grid-template-columns: auto auto 1fr;
+                gap: 5px 10px;
+                max-width: 600px;
+            }
+            .info-label {
+                font-weight: bold;
+                text-align: left;
+            }
+            .info-colon {
+                text-align: center;
+            }
+            .info-value {
+                text-align: left;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <p>Dear Tim Bank Mega,</p>
+            <br />
+            <p>
+                Kami ingin memberitahu bahwa Anda memiliki Transfer {{ trx_type
+                }} yang gagal dengan detil sebagai berikut :
+            </p>
+            <br />
+        </div>
+        <div class="info-grid">
+            {% for label, value in data.items() %}
+            <span class="info-label">{{ label }}</span>
+            <span class="info-colon">:</span>
+            <span class="info-value">{{ value }}</span>
+            {% endfor %}
+        </div>
+        <div>
+            <p>Demikian informasi dari kami, semoga bermanfaat bagi Anda</p>
+            <br />
+            <p>Hormat kami,</p>
+            <p>PT. Bank Mega, Tbk</p>
+            <br />
+        </div>
+        <div class="footer">
+            <p>
+                Bank Mega Berizin dan Diawasi oleh Otoritas Jasa Keuangan (OJK)
+                & Bank Indonesia (BI) serta dijamin oleh Lembaga Penjamin
+                Simpanan (LPS)
+            </p>
+        </div>
+    </body>
 </html>

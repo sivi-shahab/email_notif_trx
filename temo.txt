@@ -1,0 +1,15 @@
+SELECT * FROM CURRENT_IB_LOG_CRP_USR_FIN_ACTV;
+SELECT * FROM CURRENT_IB_PCC_LANG_RESOURCES;
+SELECT * FROM HISTORY_IB_PC_PAY_BILL_MSTR;
+SELECT * FROM HISTORY_IB_PC_PAY_BILL_DTL;
+SELECT * FROM CURRENT_IB_PAY_INST biller;
+SELECT * FROM CURRENT_IB_PC_PAY_BILL_INST;
+    left join CURRENT_IB_PC_PAY_BILL_INST billinst2 on (cast(billinst2.bill_pay_dtl_id as varchar) = cast(billdetail.id as varchar) and billinst2.idx = 1)
+    left join HISTORY_IB_PAY_TAX_DTL taxdtl on taxdtl.posting_ref_no = fin.sys_ref_no
+    left join CURRENT_IB_PC_TAX_ADDITIONAL_DATA taxaddt on (cast(taxaddt.tax_detail_id as varchar) = cast(taxdtl.id as varchar)) and cast(taxaddt."key" as varchar) = 'namaWp'
+    left join CURRENT_IB_PC_TAX_ADDITIONAL_DATA taxaddt2 on (cast(taxaddt2.tax_detail_id as varchar) = cast(taxdtl.id as varchar)) and cast(taxaddt2."key" as varchar) = 'idWp'
+    left join CURRENT_IB_LOG_CRP_EXECUTION exe on exe.sys_ref_no = fin.sys_ref_no
+    left join HISTORY_IB_PC_BASE_FT_MSTR baseftmaster on baseftmaster.pcash_ref_no = fin.sys_ref_no
+    left join HISTORY_IB_PC_BASE_FT_DTL baseftdtl on baseftdtl.base_ft_mstr_id = baseftmaster.id
+SELECT * FROM CURRENT_IB_PC_FT_CHARGES
+    left join current_ib_return_trx_history returntrx on returntrx.host_ref_no = exe.host_ref_no
