@@ -33,7 +33,9 @@ def get_database_url() -> str:
 # access to the values within the .ini file in use.
 
 config = context.config
-config.set_main_option("sqlalchemy.url", get_database_url())
+# Escape % -> %% agar configparser tidak salah baca sebagai interpolation syntax
+# (terjadi jika password mengandung karakter % setelah quote_plus -> %25)
+config.set_main_option("sqlalchemy.url", get_database_url().replace("%", "%%"))
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
 if config.config_file_name is not None:
@@ -63,7 +65,8 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("sqlalchemy.url")
+    # Pakai URL langsung (bukan dari configparser) agar % tidak di-unescape ganda
+    url = get_database_url()
     context.configure(
         url=url,
         target_metadata=target_metadata,
