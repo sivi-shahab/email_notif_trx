@@ -33,9 +33,12 @@ def get_database_url() -> str:
 # access to the values within the .ini file in use.
 
 config = context.config
-# Escape % -> %% agar configparser tidak salah baca sebagai interpolation syntax
-# (terjadi jika password mengandung karakter % setelah quote_plus -> %25)
-config.set_main_option("sqlalchemy.url", get_database_url().replace("%", "%%"))
+# Set database URL dengan proper encoding untuk karakter @ dan %
+# Gunakan quote_plus untuk encoding password yang mengandung karakter khusus
+db_url = get_database_url()
+# Escape % untuk ConfigParser interpolation (tapi jangan double escape)
+db_url = db_url.replace("%", "%%")
+config.set_main_option("sqlalchemy.url", db_url)
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
 if config.config_file_name is not None:
@@ -85,6 +88,8 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
+    # Gunakan URL dari config yang sudah di-encode dengan benar
+    # untuk menghindari interpolation issues dengan karakter @ dan %
     connectable = engine_from_config(
         config.get_section(config.config_ini_section, {}),
         prefix="sqlalchemy.",
