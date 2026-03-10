@@ -143,3 +143,278 @@
 2026-02-18 18:28:05 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
 2026-02-18 18:28:05 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
 2026-02-18 18:28:05 | INFO     | __main__:main:51 | [MSMILE] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-03-06 16:43:06 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-03-06T16:13:06 to 2026-03-06T16:43:06
+2026-03-06 16:43:06 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-03-06T16:13:06 to 2026-03-06T16:43:06 ===
+2026-03-06 16:43:06 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-03-06 16:43:06 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-03-06 16:13:06 to 2026-03-06 16:43:06
+2026-03-06 16:43:06 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 3 failed transactions
+2026-03-06 16:43:06 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 3 failed transactions
+2026-03-06 16:43:06 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMB001
+2026-03-06 16:43:06 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-06 16:43:06 | INFO     | src.services.reconciliation_service:_send_notification_email:288 | Email sent for ticket_emx=EMXMB001
+2026-03-06 16:43:06 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:309 | Cancelling EMX ticket: fid=EMXMB001
+2026-03-06 16:43:06 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB001
+2026-03-06 16:43:06 | INFO     | src.services.base_api_service:_ensure_authenticated:231 | Token expired or missing, authenticating...
+2026-03-06 16:43:06 | INFO     | src.services.base_api_service:_authenticate_with_rate_limit:212 | Making authentication request...
+2026-03-06 16:43:06 | INFO     | src.services.cancel_emx_service:authenticate:36 | Authenticating with OpenAPI...
+2026-03-06 16:43:07 | INFO     | src.services.cancel_emx_service:authenticate:67 | Authentication successful
+2026-03-06 16:43:07 | INFO     | src.services.base_api_service:set_token:97 | Token set - expires in 300s
+2026-03-06 16:43:07 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:07 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-06 16:43:07 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-06 16:43:07 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:07 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:320 | EMX cancel failed for fid=EMXMB001: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:07 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB002
+2026-03-06 16:43:08 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-06 16:43:08 | INFO     | src.services.reconciliation_service:_send_notification_email:288 | Email sent for ticket_emx=EMXMB002
+2026-03-06 16:43:08 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:309 | Cancelling EMX ticket: fid=EMXMB002
+2026-03-06 16:43:08 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB002
+2026-03-06 16:43:08 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:08 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-06 16:43:08 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-06 16:43:08 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:08 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:320 | EMX cancel failed for fid=EMXMB002: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:08 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB003
+2026-03-06 16:43:08 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-06 16:43:08 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-03-06 16:43:08 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-03-06 16:13:06 to 2026-03-06 16:43:06
+2026-03-06 16:43:08 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 3 failed transactions
+2026-03-06 16:43:08 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 3 failed transactions
+2026-03-06 16:43:08 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMS001
+2026-03-06 16:43:08 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-06 16:43:08 | INFO     | src.services.reconciliation_service:_send_notification_email:288 | Email sent for ticket_emx=EMXMS001
+2026-03-06 16:43:08 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:309 | Cancelling EMX ticket: fid=EMXMS001
+2026-03-06 16:43:08 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMS001
+2026-03-06 16:43:08 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:09 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-06 16:43:09 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-06 16:43:09 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:09 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:320 | EMX cancel failed for fid=EMXMS001: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:09 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS002
+2026-03-06 16:43:09 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-06 16:43:09 | INFO     | src.services.reconciliation_service:_send_notification_email:288 | Email sent for ticket_emx=EMXMS002
+2026-03-06 16:43:09 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:309 | Cancelling EMX ticket: fid=EMXMS002
+2026-03-06 16:43:09 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMS002
+2026-03-06 16:43:09 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:09 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-06 16:43:09 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-06 16:43:09 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:09 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:320 | EMX cancel failed for fid=EMXMS002: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:43:09 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS003
+2026-03-06 16:43:09 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-06 16:43:09 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-03-06 16:43:09 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-06 16:43:09 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-06 16:43:09 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 3 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
+2026-03-06 16:43:09 | INFO     | __main__:main:51 | [MSMILE] Total failed: 3 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
+2026-03-06 16:49:25 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-03-06T16:19:25 to 2026-03-06T16:49:25
+2026-03-06 16:49:25 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-03-06T16:19:25 to 2026-03-06T16:49:25 ===
+2026-03-06 16:49:25 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-03-06 16:49:25 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-03-06 16:19:25 to 2026-03-06 16:49:25
+2026-03-06 16:49:25 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 3 failed transactions
+2026-03-06 16:49:25 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 3 failed transactions
+2026-03-06 16:49:25 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMB001
+2026-03-06 16:49:25 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-06 16:49:25 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMB001
+2026-03-06 16:49:25 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMB001
+2026-03-06 16:49:25 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB001
+2026-03-06 16:49:25 | INFO     | src.services.base_api_service:_ensure_authenticated:231 | Token expired or missing, authenticating...
+2026-03-06 16:49:25 | INFO     | src.services.base_api_service:_authenticate_with_rate_limit:212 | Making authentication request...
+2026-03-06 16:49:25 | INFO     | src.services.cancel_emx_service:authenticate:36 | Authenticating with OpenAPI...
+2026-03-06 16:49:25 | INFO     | src.services.cancel_emx_service:authenticate:67 | Authentication successful
+2026-03-06 16:49:25 | INFO     | src.services.base_api_service:set_token:97 | Token set - expires in 300s
+2026-03-06 16:49:25 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:26 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-06 16:49:26 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-06 16:49:26 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:26 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMB001: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:26 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB002
+2026-03-06 16:49:26 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-06 16:49:26 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMB002
+2026-03-06 16:49:26 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMB002
+2026-03-06 16:49:26 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB002
+2026-03-06 16:49:26 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:27 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-06 16:49:27 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-06 16:49:27 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:27 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMB002: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:27 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB003
+2026-03-06 16:49:27 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-06 16:49:27 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-03-06 16:49:27 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-03-06 16:19:25 to 2026-03-06 16:49:25
+2026-03-06 16:49:27 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 3 failed transactions
+2026-03-06 16:49:27 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 3 failed transactions
+2026-03-06 16:49:27 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMS001
+2026-03-06 16:49:27 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-06 16:49:27 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMS001
+2026-03-06 16:49:27 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMS001
+2026-03-06 16:49:27 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMS001
+2026-03-06 16:49:27 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:27 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-06 16:49:27 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-06 16:49:27 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:27 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMS001: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:27 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS002
+2026-03-06 16:49:27 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-06 16:49:27 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMS002
+2026-03-06 16:49:27 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMS002
+2026-03-06 16:49:27 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMS002
+2026-03-06 16:49:27 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:28 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-06 16:49:28 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-06 16:49:28 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:28 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMS002: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-06 16:49:28 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS003
+2026-03-06 16:49:28 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-06 16:49:28 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-03-06 16:49:28 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-06 16:49:28 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-06 16:49:28 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 3 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
+2026-03-06 16:49:28 | INFO     | __main__:main:51 | [MSMILE] Total failed: 3 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
+2026-03-10 16:20:07 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-03-10T15:50:07 to 2026-03-10T16:20:07
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-03-10T15:50:07 to 2026-03-10T16:20:07 ===
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-03-10 16:20:07 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-03-10 15:50:07 to 2026-03-10 16:20:07
+2026-03-10 16:20:07 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 0 failed transactions
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 0 failed transactions
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-03-10 16:20:07 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-03-10 15:50:07 to 2026-03-10 16:20:07
+2026-03-10 16:20:07 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 0 failed transactions
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 0 failed transactions
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-03-10 16:20:07 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-03-10 16:20:07 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-03-10 16:20:07 | INFO     | __main__:main:51 | [MSMILE] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-03-10 16:26:09 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-03-10T15:56:09 to 2026-03-10T16:26:09
+2026-03-10 16:26:09 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-03-10T15:56:09 to 2026-03-10T16:26:09 ===
+2026-03-10 16:26:09 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-03-10 16:26:09 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-03-10 15:56:09 to 2026-03-10 16:26:09
+2026-03-10 16:26:09 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 3 failed transactions
+2026-03-10 16:26:09 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 3 failed transactions
+2026-03-10 16:26:09 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMB001
+2026-03-10 16:26:10 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-10 16:26:10 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMB001
+2026-03-10 16:26:10 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMB001
+2026-03-10 16:26:10 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB001
+2026-03-10 16:26:10 | INFO     | src.services.base_api_service:_ensure_authenticated:231 | Token expired or missing, authenticating...
+2026-03-10 16:26:10 | INFO     | src.services.base_api_service:_authenticate_with_rate_limit:212 | Making authentication request...
+2026-03-10 16:26:10 | INFO     | src.services.cancel_emx_service:authenticate:36 | Authenticating with OpenAPI...
+2026-03-10 16:26:10 | INFO     | src.services.cancel_emx_service:authenticate:67 | Authentication successful
+2026-03-10 16:26:10 | INFO     | src.services.base_api_service:set_token:97 | Token set - expires in 300s
+2026-03-10 16:26:10 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:10 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-10 16:26:10 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-10 16:26:10 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:10 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMB001: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:10 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB002
+2026-03-10 16:26:11 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-10 16:26:11 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMB002
+2026-03-10 16:26:11 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMB002
+2026-03-10 16:26:11 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB002
+2026-03-10 16:26:11 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:11 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-10 16:26:11 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-10 16:26:11 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:11 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMB002: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:11 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB003
+2026-03-10 16:26:11 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 16:26:11 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-03-10 16:26:11 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-03-10 15:56:09 to 2026-03-10 16:26:09
+2026-03-10 16:26:11 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 3 failed transactions
+2026-03-10 16:26:11 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 3 failed transactions
+2026-03-10 16:26:11 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMS001
+2026-03-10 16:26:12 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-10 16:26:12 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMS001
+2026-03-10 16:26:12 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMS001
+2026-03-10 16:26:12 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMS001
+2026-03-10 16:26:12 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:12 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-10 16:26:12 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-10 16:26:12 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:12 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMS001: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:12 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS002
+2026-03-10 16:26:12 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-10 16:26:12 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMS002
+2026-03-10 16:26:12 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMS002
+2026-03-10 16:26:12 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMS002
+2026-03-10 16:26:12 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:12 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-10 16:26:12 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-10 16:26:12 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:12 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMS002: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:26:12 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS003
+2026-03-10 16:26:12 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 16:26:12 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-03-10 16:26:12 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 16:26:12 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 3, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 1, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 16:26:12 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 3 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
+2026-03-10 16:26:12 | INFO     | __main__:main:51 | [MSMILE] Total failed: 3 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
+2026-03-10 16:37:59 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-03-10T16:07:59 to 2026-03-10T16:37:59
+2026-03-10 16:37:59 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-03-10T16:07:59 to 2026-03-10T16:37:59 ===
+2026-03-10 16:37:59 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-03-10 16:37:59 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-03-10 16:07:59 to 2026-03-10 16:37:59
+2026-03-10 16:37:59 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 4 failed transactions
+2026-03-10 16:37:59 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 4 failed transactions
+2026-03-10 16:37:59 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMB001
+2026-03-10 16:37:59 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-10 16:37:59 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMB001
+2026-03-10 16:37:59 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMB001
+2026-03-10 16:37:59 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB001
+2026-03-10 16:37:59 | INFO     | src.services.base_api_service:_ensure_authenticated:231 | Token expired or missing, authenticating...
+2026-03-10 16:37:59 | INFO     | src.services.base_api_service:_authenticate_with_rate_limit:212 | Making authentication request...
+2026-03-10 16:37:59 | INFO     | src.services.cancel_emx_service:authenticate:36 | Authenticating with OpenAPI...
+2026-03-10 16:37:59 | INFO     | src.services.cancel_emx_service:authenticate:67 | Authentication successful
+2026-03-10 16:37:59 | INFO     | src.services.base_api_service:set_token:97 | Token set - expires in 299s
+2026-03-10 16:37:59 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:00 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-10 16:38:00 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-10 16:38:00 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:00 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMB001: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:00 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB002
+2026-03-10 16:38:00 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-10 16:38:00 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMB002
+2026-03-10 16:38:00 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMB002
+2026-03-10 16:38:00 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB002
+2026-03-10 16:38:00 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:00 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-10 16:38:00 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-10 16:38:00 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:00 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMB002: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:00 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB003
+2026-03-10 16:38:00 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB004
+2026-03-10 16:38:00 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 4, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 2, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 16:38:00 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-03-10 16:38:00 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-03-10 16:07:59 to 2026-03-10 16:37:59
+2026-03-10 16:38:00 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 4 failed transactions
+2026-03-10 16:38:00 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 4 failed transactions
+2026-03-10 16:38:00 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMS001
+2026-03-10 16:38:01 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-10 16:38:01 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMS001
+2026-03-10 16:38:01 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMS001
+2026-03-10 16:38:01 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMS001
+2026-03-10 16:38:01 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:01 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-10 16:38:01 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-10 16:38:01 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:01 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMS001: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:01 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS002
+2026-03-10 16:38:01 | INFO     | src.services.email_service:send_email:82 | Email sent successfully to ['fiqih.rachim@bankmega.com']
+2026-03-10 16:38:01 | INFO     | src.services.reconciliation_service:_send_notification_email:285 | Email sent for ticket_emx=EMXMS002
+2026-03-10 16:38:01 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMS002
+2026-03-10 16:38:01 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMS002
+2026-03-10 16:38:01 | INFO     | src.services.base_api_service:_make_request:403 | POST https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:02 | INFO     | src.services.base_api_service:_make_request:424 | Response status: 400
+2026-03-10 16:38:02 | ERROR    | src.services.base_api_service:_make_request:428 | Response 400 | Body: {"responseCode":"4000003","responseMessage":"Bad Request"}
+2026-03-10 16:38:02 | ERROR    | src.services.base_api_service:_make_request:476 | Request failed: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:02 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMS002: 400 Client Error: Bad Request for url: https://openapidev1.bankmega.local:15000/openapi/v1.0/fx-swap/update-emx
+2026-03-10 16:38:02 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS003
+2026-03-10 16:38:02 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMS004
+2026-03-10 16:38:02 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 4, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 2, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 16:38:02 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-03-10 16:38:02 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 4, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 2, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 16:38:02 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 4, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 2, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 16:38:02 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 4 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
+2026-03-10 16:38:02 | INFO     | __main__:main:51 | [MSMILE] Total failed: 4 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2

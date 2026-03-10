@@ -9,7 +9,7 @@ class Msmile(Base):
     __tablename__ = 'msmile'
 
     tanggal_trx = Column(DateTime)
-    nama_perusahaan = Column(String)
+    nama_nasabah = Column(String)
     id_transaksi = Column(String)
     no_dokumen = Column(String)
     ticket_emx = Column(String, primary_key=True)
@@ -41,7 +41,7 @@ class Msmile(Base):
     def to_dict(self):
         return {
             "tanggal_trx":self.tanggal_trx,
-            "nama_perusahaan":self.nama_perusahaan,
+            "nama_nasabah":self.nama_nasabah,
             "id_transaksi":self.id_transaksi,
             "no_dokumen":self.no_dokumen,
             "ticket_emx":self.ticket_emx,

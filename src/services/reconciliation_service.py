@@ -248,10 +248,12 @@ class ReconciliationService:
     ) -> bool:
         """Kirim email notifikasi transaksi gagal ke User TIBS + IT Recovery."""
         try:
+            nama_key = "nama_perusahaan" if trx.get("nama_perusahaan") else "nama_nasabah"
+
             # Format data sesuai template requirement (Bahasa Indonesia)
             trx_data = {
                 "Tanggal/Jam": str(trx.get("tanggal_trx", "-")),
-                "Nama Nasabah": trx.get("nama_perusahaan", "-"),
+                "Nama Nasabah" if nama_key == "nama_nasabah" else "Nama Perusahaan": trx.get(nama_key, "-"),
                 "ID Transaksi": trx.get("id_transaksi", "-"),
                 "No Dokumen": trx.get("no_dokumen", "-"),
                 "Tiket No. EMX": trx.get("ticket_emx", "-"),
@@ -269,12 +271,7 @@ class ReconciliationService:
                 "Berita Tambahan": trx.get("berita_tambahan", "-"),
             }
 
-            # Map channel ke trx_type sesuai requirement
-            trx_type_map = {
-                "MegaBiz": "International",
-                "M-Smile": "Valas Overbooking"
-            }
-            trx_type = trx_type_map.get(channel_name, "Valas")
+            trx_type = trx.get("tipe_transaksi", "Valas")
 
             success = self.email_service.send_failed_transaction_alert(
                 channel=channel_name,
