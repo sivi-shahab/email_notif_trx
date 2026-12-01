@@ -9,6 +9,7 @@ from src.services.email_service import EmailService
 from src.services.host_service import HostService
 from src.services.megabiz_service import MegabizService
 from src.services.msmile_service import MsmileService
+from src.services.host_service import HostService
 from src.utils.config_loader import config
 
 
@@ -83,15 +84,28 @@ class ReconciliationService:
             end_date=end_date,
         )
 
+        host_result = self.reconcile_channel(
+            channel_name="Host",
+            fetch_fn=lambda: HostService.get_trx_host_by_deal_entry(
+                db=self.db, start_date=start_date, end_date=end_date
+            ),
+            start_date=start_date,
+            end_date=end_date,
+        )
+
         combined = {
             "period": {"start_date": start_date, "end_date": end_date},
             "megabiz": megabiz_result,
             "msmile": msmile_result,
+            "host": host_result,
+        
         }
 
         logger.info("=== Reconciliation Finished ===")
         logger.info(f"MegaBiz summary : {megabiz_result['summary']}")
         logger.info(f"M-Smile summary : {msmile_result['summary']}")
+        logger.info(f"Host summary : {host_result['summary']}")
+
 
         return combined
 

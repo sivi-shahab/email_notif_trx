@@ -46,7 +46,7 @@ def main():
         result = service.run(start_date=start_date, end_date=end_date)
 
         # Log summary
-        for channel in ["megabiz", "msmile"]:
+        for channel in ["megabiz", "host"]:
             summary = result.get(channel, {}).get("summary", {})
             logger.info(
                 f"[{channel.upper()}] "

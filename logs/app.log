@@ -418,3 +418,112 @@
 2026-03-10 16:38:02 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 4, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 2, 'email_sent': 2, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
 2026-03-10 16:38:02 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 4 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
 2026-03-10 16:38:02 | INFO     | __main__:main:51 | [MSMILE] Total failed: 4 | Missing in host: 1 | Email sent: 2 | EMX cancelled: 0 | EMX cancel failed: 2
+2026-03-10 17:49:28 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-03-10T17:19:28 to 2026-03-10T17:49:28
+2026-03-10 17:49:28 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-03-10T17:19:28 to 2026-03-10T17:49:28 ===
+2026-03-10 17:49:28 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-03-10 17:49:28 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-03-10 17:19:28 to 2026-03-10 17:49:28
+2026-03-10 17:49:28 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 4 failed transactions
+2026-03-10 17:49:28 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 4 failed transactions
+2026-03-10 17:49:28 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMB001
+2026-03-10 17:49:48 | ERROR    | src.services.email_service:send_email:86 | Failed to send email: [Errno -2] Name or service not known
+2026-03-10 17:49:48 | WARNING  | src.services.reconciliation_service:_send_notification_email:289 | Email failed for ticket_emx=EMXMB001
+2026-03-10 17:49:48 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMB001
+2026-03-10 17:49:48 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB001
+2026-03-10 17:49:48 | INFO     | src.services.base_api_service:_ensure_authenticated:231 | Token expired or missing, authenticating...
+2026-03-10 17:49:48 | INFO     | src.services.base_api_service:_authenticate_with_rate_limit:212 | Making authentication request...
+2026-03-10 17:49:48 | INFO     | src.services.cancel_emx_service:authenticate:36 | Authenticating with OpenAPI...
+2026-03-10 17:49:48 | ERROR    | src.services.cancel_emx_service:authenticate:71 | Authentication failed: Proxy URL had unsupported scheme htpp, should use http:// or https://
+2026-03-10 17:49:48 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMB001: Proxy URL had unsupported scheme htpp, should use http:// or https://
+2026-03-10 17:49:48 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB002
+2026-03-10 17:50:08 | ERROR    | src.services.email_service:send_email:86 | Failed to send email: [Errno -2] Name or service not known
+2026-03-10 17:50:08 | WARNING  | src.services.reconciliation_service:_send_notification_email:289 | Email failed for ticket_emx=EMXMB002
+2026-03-10 17:50:08 | INFO     | src.services.reconciliation_service:_cancel_emx_ticket:306 | Cancelling EMX ticket: fid=EMXMB002
+2026-03-10 17:50:08 | INFO     | src.services.cancel_emx_service:update_emx_flag:97 | Executing Update EMX Flag with FID: EMXMB002
+2026-03-10 17:50:08 | INFO     | src.services.base_api_service:_ensure_authenticated:231 | Token expired or missing, authenticating...
+2026-03-10 17:50:08 | INFO     | src.services.base_api_service:_authenticate_with_rate_limit:212 | Making authentication request...
+2026-03-10 17:50:08 | INFO     | src.services.cancel_emx_service:authenticate:36 | Authenticating with OpenAPI...
+2026-03-10 17:50:08 | ERROR    | src.services.cancel_emx_service:authenticate:71 | Authentication failed: Proxy URL had unsupported scheme htpp, should use http:// or https://
+2026-03-10 17:50:08 | ERROR    | src.services.reconciliation_service:_cancel_emx_ticket:317 | EMX cancel failed for fid=EMXMB002: Proxy URL had unsupported scheme htpp, should use http:// or https://
+2026-03-10 17:50:08 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB003
+2026-03-10 17:50:08 | INFO     | src.services.host_service:get_trx_host_by_deal_entry:31 | Found host with deal_entry=EMXMB004
+2026-03-10 17:50:08 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 4, 'missing_in_host': 1, 'failed_both': 1, 'failed_channel_only': 2, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 2}
+2026-03-10 17:50:08 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-03-10 17:50:08 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-03-10 17:19:28 to 2026-03-10 17:49:28
+2026-03-10 17:50:08 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 4 failed transactions
+2026-03-10 17:50:08 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 4 failed transactions
+2026-03-10 17:50:08 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMS001
+2026-03-10 17:50:38 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-03-10T17:20:38 to 2026-03-10T17:50:38
+2026-03-10 17:50:38 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-03-10T17:20:38 to 2026-03-10T17:50:38 ===
+2026-03-10 17:50:38 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-03-10 17:50:38 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-03-10 17:20:38 to 2026-03-10 17:50:38
+2026-03-10 17:50:39 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 4 failed transactions
+2026-03-10 17:50:39 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 4 failed transactions
+2026-03-10 17:50:39 | WARNING  | src.services.host_service:get_trx_host_by_deal_entry:34 | No host found with deal_entry=EMXMB001
+2026-06-25 09:58:58 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-06-25T09:28:58 to 2026-06-25T09:58:58
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-06-25T09:28:58 to 2026-06-25T09:58:58 ===
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-06-25 09:58:58 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-06-25 09:28:58 to 2026-06-25 09:58:58
+2026-06-25 09:58:58 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 0 failed transactions
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 0 failed transactions
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-06-25 09:58:58 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-06-25 09:28:58 to 2026-06-25 09:58:58
+2026-06-25 09:58:58 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 0 failed transactions
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 0 failed transactions
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-06-25 09:58:58 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-06-25 09:58:58 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-06-25 09:58:58 | INFO     | __main__:main:51 | [MSMILE] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-06-25 09:59:36 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-06-25T09:29:36 to 2026-06-25T09:59:36
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-06-25T09:29:36 to 2026-06-25T09:59:36 ===
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-06-25 09:59:36 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-06-25 09:29:36 to 2026-06-25 09:59:36
+2026-06-25 09:59:36 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 0 failed transactions
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 0 failed transactions
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-06-25 09:59:36 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-06-25 09:29:36 to 2026-06-25 09:59:36
+2026-06-25 09:59:36 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 0 failed transactions
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 0 failed transactions
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-06-25 09:59:36 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-06-25 09:59:36 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-06-25 09:59:36 | INFO     | __main__:main:51 | [MSMILE] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-07-30 15:42:51 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-07-30T15:12:51 to 2026-07-30T15:42:51
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-07-30T15:12:51 to 2026-07-30T15:42:51 ===
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-07-30 15:42:51 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-07-30 15:12:51 to 2026-07-30 15:42:51
+2026-07-30 15:42:51 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 0 failed transactions
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 0 failed transactions
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-07-30 15:42:51 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-07-30 15:12:51 to 2026-07-30 15:42:51
+2026-07-30 15:42:51 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 0 failed transactions
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 0 failed transactions
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-07-30 15:42:51 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-07-30 15:42:51 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-07-30 15:42:51 | INFO     | __main__:main:51 | [MSMILE] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-08-06 10:42:14 | INFO     | __main__:main:39 | DWH Reconciliation - Period: 2026-08-06T10:12:14 to 2026-08-06T10:42:14
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:run:66 | === Starting Reconciliation: 2026-08-06T10:12:14 to 2026-08-06T10:42:14 ===
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [MegaBiz] Fetching failed transactions ...
+2026-08-06 10:42:14 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:35 | Fetching Megabiz failed transactions from 2026-08-06 10:12:14 to 2026-08-06 10:42:14
+2026-08-06 10:42:14 | INFO     | src.services.megabiz_service:get_failed_trx_megabiz:44 | Found 0 failed transactions
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [MegaBiz] Found 0 failed transactions
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [MegaBiz] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:reconcile_channel:117 | [M-Smile] Fetching failed transactions ...
+2026-08-06 10:42:14 | INFO     | src.services.msmile_service:get_failed_trx_msmile:35 | Fetching M-Smile failed transactions from 2026-08-06 10:12:14 to 2026-08-06 10:42:14
+2026-08-06 10:42:14 | INFO     | src.services.msmile_service:get_failed_trx_msmile:44 | Found 0 failed transactions
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:reconcile_channel:125 | [M-Smile] Found 0 failed transactions
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:reconcile_channel:211 | [M-Smile] Reconciliation done: {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:run:92 | === Reconciliation Finished ===
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:run:93 | MegaBiz summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-08-06 10:42:14 | INFO     | src.services.reconciliation_service:run:94 | M-Smile summary : {'total_failed': 0, 'missing_in_host': 0, 'failed_both': 0, 'failed_channel_only': 0, 'email_sent': 0, 'emx_cancelled': 0, 'emx_cancel_failed': 0}
+2026-08-06 10:42:14 | INFO     | __main__:main:51 | [MEGABIZ] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
+2026-08-06 10:42:14 | INFO     | __main__:main:51 | [MSMILE] Total failed: 0 | Missing in host: 0 | Email sent: 0 | EMX cancelled: 0 | EMX cancel failed: 0
